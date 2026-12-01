@@ -36,7 +36,7 @@ menu:
       weight: 20
     - name: Tags
       pageRef: /tags
-      weight: 30
+      weight: 40
     - name: Glossary
       pageRef: /glossary
       weight: 42
@@ -44,7 +44,7 @@ menu:
       pageRef: /archives
       weight: 44
     - name: Search
-      weight: 40
+      weight: 30
       params:
         type: search
     - name: GitHub
