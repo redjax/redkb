@@ -187,7 +187,7 @@ test1
 test2
 ```
 
-Without the `[@]`, referencing an array like `${varname}` results in Bash treating it like a string, essentially.
+Without the `[@]`, referencing an array like `${varname}` results in Bash treating it like a string instead of a list/array.
 
 ### For positional parameters
 
