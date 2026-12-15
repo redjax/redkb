@@ -90,7 +90,7 @@ Hello, jack
 
 ## Variables and curly braces
 
-One seemingly stylistic choice in Bash that actually has a specific purpose is surronding Bash variables in `${curly_braces}`. You will often see Bash variables referenced one of 4 ways:
+One seemingly stylistic choice in Bash that actually has a specific purpose is surrounding Bash variables in `${curly_braces}`. You will often see Bash variables referenced one of 4 ways:
 
 - `$var`
 - `${var}`
