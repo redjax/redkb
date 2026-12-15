@@ -119,7 +119,7 @@ echo "$wordpack"
 
 ```
 
-This code would echo an empty string because '$wordpack' was not declared.
+This code would echo an empty string because `$wordpack` was not declared.
 
 Instead, surround the variable name in braces:
 
