@@ -222,10 +222,20 @@ This is because Bash reads values like `$10` as `$1` followed by a literal `0`. 
 Bash can "expand" parameters by using special symbols inside curly braces. For example, to set a default value for a script but allow reassignment later, you can write:
 
 ```shell
-${var:-default_value}
+VAR_NAME=${var:-default_value}
 ```
 
-Or to get the length/number of characters in a variable's value:
+The `$VAR_NAME` value would be `default_value` until you reassign it later, i.e. `VAR_NAME="new value"`.
+
+You can also use a positional argument for a default value, i.e.:
+
+```shell
+FIRST_INPUT=${1:-no input detected}
+```
+
+If you run the script with no arguments, i.e. `./script-name.sh`, then `$FIRST_INPUT`'s value would be `"no input detected"`. If you pass an argument, i.e. `./script-name.sh example`, then `$FIRST_INPUT`'s value would be `"example"`.
+
+To get the length/number of characters in a variable's value:
 
 ```shell
 ${#var}
