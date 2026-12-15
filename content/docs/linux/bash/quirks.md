@@ -211,7 +211,11 @@ If you are passing 10 or more parameters, you must surround them in curly braces
 echo "The 10th parameter is: ${10}"
 ```
 
-This is because Bash reads `$10` as `$1`, followed by a literal `0`.
+This is because Bash reads values like `$10` as `$1` followed by a literal `0`. Also note that when parsing positional arguments in Bash, `${0}` is always the script itself, with `${1}`, `${2}`, and so-on being additional arguments passed after the script. If you call `./some/path/to/a-script.sh value1 value2`:
+
+- `${0}=some/path/to/a-script.sh` (the script itself)
+- `${1}=value1`
+- `${2}=value2`.
 
 ### Parameter expansion
 
