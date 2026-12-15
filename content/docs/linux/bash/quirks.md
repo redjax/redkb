@@ -241,6 +241,14 @@ To get the length/number of characters in a variable's value:
 ${#var}
 ```
 
+For example:
+
+```shell
+$> export VAR_NAME="this is an example variable with 46 characters"
+$> echo "There are ${#VAR_NAME} character(s) in the VAR_NAME value."
+There are 46 character(s) in the VAR_NAME value.
+```
+
 You can also convert the case of a string with expansion:
 
 | Example  | Casing                      |
