@@ -119,7 +119,7 @@ echo "$wordpack"
 
 ```
 
-This code would echo an empty string because '$wordpack' was not declared.
+This code would echo an empty string because `$wordpack` was not declared.
 
 Instead, surround the variable name in braces:
 
@@ -187,7 +187,7 @@ test1
 test2
 ```
 
-Without the `[@]`, referencing an array like `${varname}` results in Bash treating it like a string, essentially.
+Without the `[@]`, referencing an array like `${varname}` results in Bash treating it like a string instead of a list/array.
 
 ### For positional parameters
 
@@ -211,27 +211,49 @@ If you are passing 10 or more parameters, you must surround them in curly braces
 echo "The 10th parameter is: ${10}"
 ```
 
-This is because Bash reads `$10` as `$1`, followed by a literal `0`.
+This is because Bash reads values like `$10` as `$1` followed by a literal `0`. Also note that when parsing positional arguments in Bash, `${0}` is always the script itself, with `${1}`, `${2}`, and so-on being additional arguments passed after the script. If you call `./some/path/to/a-script.sh value1 value2`:
+
+- `${0}=some/path/to/a-script.sh` (the script itself)
+- `${1}=value1`
+- `${2}=value2`.
 
 ### Parameter expansion
 
 Bash can "expand" parameters by using special symbols inside curly braces. For example, to set a default value for a script but allow reassignment later, you can write:
 
 ```shell
-${var:-default_value}
+VAR_NAME=${var:-default_value}
 ```
 
-Or to get the length/number of characters in a variable's value:
+The `$VAR_NAME` value would be `default_value` until you reassign it later, i.e. `VAR_NAME="new value"`.
+
+You can also use a positional argument for a default value, i.e.:
+
+```shell
+FIRST_INPUT=${1:-no input detected}
+```
+
+If you run the script with no arguments, i.e. `./script-name.sh`, then `$FIRST_INPUT`'s value would be `"no input detected"`. If you pass an argument, i.e. `./script-name.sh example`, then `$FIRST_INPUT`'s value would be `"example"`.
+
+To get the length/number of characters in a variable's value:
 
 ```shell
 ${#var}
 ```
 
+For example:
+
+```shell
+$> export VAR_NAME="this is an example variable with 46 characters"
+$> echo "There are ${#VAR_NAME} character(s) in the VAR_NAME value."
+There are 46 character(s) in the VAR_NAME value.
+```
+
 You can also convert the case of a string with expansion:
 
-| Example  | Casing                      |
-| -------- | --------------------------- |
-| ${var^^} | `UPPERCASE`                 |
-| ${var,,} | `lowercase`                 |
-| ${var^}  | `Uppercase first character` |
-| ${var,}  | `lowercase first character` |
+| Example    | Casing                      |
+| ---------- | --------------------------- |
+| `${var^^}` | `UPPERCASE`                 |
+| `${var,,}` | `lowercase`                 |
+| `${var^}`  | `Uppercase first character` |
+| `${var,}`  | `lowercase first character` |
