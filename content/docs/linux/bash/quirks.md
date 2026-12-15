@@ -251,9 +251,9 @@ There are 46 character(s) in the VAR_NAME value.
 
 You can also convert the case of a string with expansion:
 
-| Example  | Casing                      |
-| -------- | --------------------------- |
-| ${var^^} | `UPPERCASE`                 |
-| ${var,,} | `lowercase`                 |
-| ${var^}  | `Uppercase first character` |
-| ${var,}  | `lowercase first character` |
+| Example    | Casing                      |
+| ---------- | --------------------------- |
+| `${var^^}` | `UPPERCASE`                 |
+| `${var,,}` | `lowercase`                 |
+| `${var^}`  | `Uppercase first character` |
+| `${var,}`  | `lowercase first character` |
