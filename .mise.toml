@@ -1,6 +1,6 @@
 [tools]
-hugo = "0.172.3"
-hugo-extended = "0.172.3"
+hugo = "0.172.4"
+hugo-extended = "0.172.4"
 direnv = "latest"
 
 gh = "latest"
