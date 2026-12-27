@@ -1,7 +1,7 @@
 ---
 title: "Authors"
 date: 2026-12-27T12:53:25-05:00
-draft: true
+draft: false
 weight: 10
 toc: true
 keywords: []
