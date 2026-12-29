@@ -1,7 +1,7 @@
 [tools]
-hugo = "0.172.3"
-hugo-extended = "0.172.3"
+hugo = "0.173.2"
+hugo-extended = "0.173.2"
 direnv = "latest"
 
 gh = "latest"
-lychee = "0.24.2"
+lychee = "0.25.0"
